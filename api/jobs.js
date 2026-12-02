@@ -84,8 +84,14 @@ async function fetchBoard(board) {
   let list = [];
   if (board.provider === "workday") {
     const endpoint = `${board.url.origin}/wday/cxs/${encodeURIComponent(board.tenant)}/${encodeURIComponent(board.slug)}/jobs`;
-    const data = await fetchJson(endpoint, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ limit: 100, offset: 0, searchText: "", appliedFacets: {} }) });
-    list = data.jobPostings || [];
+    // Workday CXS rejects limits above 20 with HTTP 400.
+    // Read up to five pages (100 postings) and stop when the board is exhausted.
+    for (let offset = 0; offset < 100; offset += 20) {
+      const data = await fetchJson(endpoint, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ limit: 20, offset, searchText: "", appliedFacets: {} }) });
+      const page = data.jobPostings || [];
+      list.push(...page);
+      if (page.length < 20 || list.length >= (Number(data.total) || Infinity)) break;
+    }
   } else if (board.provider === "smartrecruiters") {
     const endpoint = `https://api.smartrecruiters.com/v1/companies/${encodeURIComponent(board.slug)}/postings?limit=100&offset=0`;
     const data = await fetchJson(endpoint);
