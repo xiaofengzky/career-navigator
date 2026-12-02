@@ -1,4 +1,4 @@
-const ALLOWED_HOSTS = new Set(["jobs.lever.co", "jobs.eu.lever.co", "jobs.ashbyhq.com"]);
+const ALLOWED_HOSTS = new Set(["jobs.lever.co", "jobs.eu.lever.co", "jobs.ashbyhq.com", "boards.greenhouse.io"]);
 
 function parseBoard(raw) {
   const url = new URL(raw.url);
@@ -7,7 +7,7 @@ function parseBoard(raw) {
   }
   const slug = url.pathname.split("/").filter(Boolean)[0];
   if (!slug || !/^[a-zA-Z0-9._-]{1,100}$/.test(slug)) throw new Error("招聘板 URL 格式不正确");
-  const provider = url.hostname.includes("ashbyhq") ? "ashby" : "lever";
+  const provider = url.hostname.includes("ashbyhq") ? "ashby" : url.hostname.includes("greenhouse") ? "greenhouse" : "lever";
   return { url, slug, provider, company: String(raw.company || slug).slice(0, 100) };
 }
 
@@ -33,7 +33,7 @@ function normalizeLever(item, board, fetchedAt) {
   };
 }
 
-function normalizeAshby(item, board, fetchedAt) {
+function normalizeGreenhouse(item, board, fetchedAt) {\n  const offices = (item.offices || []).map(x => x.name).filter(Boolean);\n  const departments = (item.departments || []).map(x => x.name).filter(Boolean);\n  return { id: "greenhouse:" + item.id, title: cleanText(item.title), company: board.company, location: cleanText(offices.join(", ") || item.location?.name || ""), department: cleanText(departments.join(", ")), employmentType: "", description: cleanText(item.content || ""), url: item.absolute_url || board.url.href, source: "Greenhouse", boardUrl: board.url.href, publishedAt: item.first_published || item.updated_at || null, fetchedAt };\n}\n\nfunction normalizeAshby(item, board, fetchedAt) {
   return {
     id: "ashby:" + (item.id || item.jobUrl),
     title: cleanText(item.title),
