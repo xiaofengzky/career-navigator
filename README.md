@@ -4,7 +4,7 @@
 
 ## 当前能力
 
-- 读取 Greenhouse、Lever、Ashby 的公开招聘板 JSON 接口
+- 读取 Greenhouse、Lever、Ashby、SmartRecruiters、Workday 的公开招聘接口
 - 将不同 ATS 的职位归一化为统一数据结构
 - 官方原始职位链接、来源招聘板、发布时间与本次核验时间
 - 地点/关键词筛选与兴趣/现实转型双通道匹配
@@ -22,8 +22,8 @@ npm run dev
 
 ## 初始招聘板
 
-- WeRide 文远知行（Lever）：`https://jobs.lever.co/weride`
-- Applied Intuition（Ashby）：`https://jobs.ashbyhq.com/applied`
+- 法雷奥 Valeo（Workday）：`https://valeo.wd3.myworkdayjobs.com/en-US/valeo_jobs`
+- 博世 Bosch Group（SmartRecruiters）：`https://jobs.smartrecruiters.com/BoschGroup`
 
 页面也允许添加其他 Greenhouse / Lever / Ashby 招聘板。
 
@@ -31,7 +31,8 @@ npm run dev
 
 - 只请求企业公开招聘板接口，不登录、不绕过验证码、不抓取 BOSS/智联/猎聘等需要授权的平台。
 - 目前没有全网职位搜索；必须知道企业 ATS 招聘板地址及其 slug。
-- 暂不支持 Workday、SmartRecruiters 等系统；后续按适配器扩展。
+- 默认数据源调整为中国企业招聘板，前端默认隐藏地点不明或中国大陆以外的岗位。
+- 德赛西威飞书招聘页、海康威视自有招聘站、采埃孚招聘入口、Autoliv China 页面尚未接入自动 API，当前可作为人工核验入口，后续再适配。
 - 职位数据是接口抓取时的快照。职位是否仍可申请，应以企业官方职位页面为准。
 - 配置暂存在当前浏览器 localStorage；还没有账户、云端数据库或跨设备同步。
 
@@ -42,8 +43,8 @@ npm run dev
 ```json
 {
   "boards": [
-    { "url": "https://jobs.lever.co/weride", "company": "WeRide" },
-    { "url": "https://jobs.ashbyhq.com/applied", "company": "Applied Intuition" }
+    { "url": "https://valeo.wd3.myworkdayjobs.com/en-US/valeo_jobs", "company": "Valeo China" },
+    { "url": "https://jobs.smartrecruiters.com/BoschGroup", "company": "Bosch China" }
   ]
 }
 ```
