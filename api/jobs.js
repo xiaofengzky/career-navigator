@@ -60,7 +60,7 @@ function normalizeSmartRecruiters(item, board, fetchedAt) {
     location: cleanText(location), department: cleanText(dept),
     employmentType: cleanText(item.typeOfEmployment?.label || item.typeOfEmployment || ""),
     description: cleanText(item.jobAd?.sections?.jobDescription?.text || item.jobAd?.sections?.qualifications?.text || ""),
-    url: item.ref || item.applyUrl || item.jobAdUrl || `https://jobs.smartrecruiters.com/${board.slug}/${item.id}`,
+    url: item.postingUrl || item.jobAdUrl || item.applyUrl || `https://jobs.smartrecruiters.com/${board.slug}/${item.id}`,
     source: "SmartRecruiters", boardUrl: board.url.href, publishedAt: item.releasedDate || item.createdOn || null, fetchedAt };
 }
 
