@@ -36,6 +36,7 @@ const DEFAULT_BOARDS=[
  {company:"博世 Bosch（中国职位需按地点筛选）",url:"https://jobs.smartrecruiters.com/BoschGroup"}
 ];
 let boards=JSON.parse(localStorage.getItem("cn_boards")||"null")||DEFAULT_BOARDS;
+if(boards.length===2&&boards.some(b=>b.url==="https://jobs.lever.co/weride")&&boards.some(b=>b.url==="https://jobs.ashbyhq.com/applied")){boards=DEFAULT_BOARDS;localStorage.setItem("cn_boards",JSON.stringify(boards));}
 let jobs=JSON.parse(localStorage.getItem("cn_jobs")||"[]");
 let activeTab="all";
 const $=id=>document.getElementById(id);
